@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero">
+    <h1>Social Media Analyzer</h1>
+    <p>Gain valuable insights from your social media data with advanced sentiment analysis and engagement metrics</p>
+    <button id="analyzeBtn" class="btn btn-primary">Analyze Sample Data</button>
+</div>
+
+<div id="loading" class="loading" style="display: none;">
+    <div class="spinner"></div>
+    <p>Analyzing social media data...</p>
+</div>
+
+<div id="results" class="analysis-section" style="display: none;">
+    <h2>Analysis Results</h2>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number" id="totalPosts">0</div>
+            <div class="stat-label">Total Posts</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="avgSentiment">0.000</div>
+            <div class="stat-label">Average Sentiment</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="positivePosts">0</div>
+            <div class="stat-label">Positive Posts</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="negativePosts">0</div>
+            <div class="stat-label">Negative Posts</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="neutralPosts">0</div>
+            <div class="stat-label">Neutral Posts</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="avgLikes">0</div>
+            <div class="stat-label">Avg Likes</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number" id="avgShares">0</div>
+            <div class="stat-label">Avg Shares</div>
+        </div>
+    </div>
+
+    <div class="charts-grid">
+        <div class="chart-container">
+            <h3>Sentiment Distribution</h3>
+            <img id="sentimentChart" alt="Sentiment Distribution Chart">
+        </div>
+        <div class="chart-container">
+            <h3>Engagement Metrics</h3>
+            <img id="engagementChart" alt="Engagement Metrics Chart">
+        </div>
+        <div class="chart-container">
+            <h3>Word Cloud</h3>
+            <img id="wordcloudChart" alt="Word Cloud">
+        </div>
+    </div>
+
+    <div class="table-container">
+        <h3>Sample Data</h3>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Post Text</th>
+                    <th>Sentiment</th>
+                    <th>Likes</th>
+                    <th>Shares</th>
+                </tr>
+            </thead>
+            <tbody id="sampleData">
+                <!-- Data will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
