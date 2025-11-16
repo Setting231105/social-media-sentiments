@@ -1,0 +1,101 @@
+/* Responsive design improvements */
+@media (max-width: 1200px) {
+    .charts-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        margin: 10px;
+        border-radius: 10px;
+    }
+
+    .charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .advanced-stats {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    header p {
+        font-size: 1em;
+    }
+
+    .input-section,
+    .result-section,
+    .analysis-section {
+        padding: 20px;
+    }
+
+    .data-table {
+        font-size: 0.9em;
+    }
+
+    .data-table th,
+    .data-table td {
+        padding: 8px;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .date-range {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .summary-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .table-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .export-options {
+        flex-direction: column;
+    }
+
+    .history-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .history-text {
+        margin-right: 0;
+    }
+}
+
+/* Print styles */
+@media print {
+    .input-section,
+    .table-actions,
+    .export-options,
+    .analyze-btn {
+        display: none;
+    }
+
+    .container {
+        box-shadow: none;
+        margin: 0;
+    }
+
+    .analysis-section {
+        display: block !important;
+    }
+}
